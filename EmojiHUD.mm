@@ -97,9 +97,7 @@
 
 - (UIKeyboardEmoji *)emojiFromIndex:(NSInteger)index {
     NSArray <NSString *> *variants = [self variantsForEmoji:self->_emojiString];
-    NSString *emojiString = self.multiline
-        ? variants[index]
-        : variants[index - 1];
+    NSString *emojiString = [variants objectAtIndex:self.multiline ? index : index - 1];
     return [PSEmojiUtilities emojiWithString:emojiString];
 }
 
